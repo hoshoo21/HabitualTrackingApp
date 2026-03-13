@@ -1,43 +1,33 @@
-import * as React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStaticNavigation } from '@react-navigation/native';
-import Ionicons from '@react-native-vector-icons/ionicons';
+import Auth from '../screens/Auth';
+import { BottomTabNavigator } from './BottomTabNavigator';
+import { useEffect } from 'react';
+import { useNavigation } from '@react-navigation/native';
 
-import Login from '../screens/Login';
-import Home from '../screens/Home';
+const Stack = createNativeStackNavigator();
 
-const RootStack = createBottomTabNavigator({
-    screenOptions:({route})=>({
-        
-        tabBarIcon:({focused, color,size})=>{
-            console.log(route.name);
-            let iconName;
-            if (route.name === 'Home') {
-                iconName = focused
-                  ? 'information-circle'
-                  : 'information-circle-outline';
-              } else if (route.name === 'Login') {
-                iconName = focused ? 'list' : 'list-outline';
-              }
-            return <Ionicons name={iconName} size={size} color={color}/>
-        },
-        tabBarActiveTintColor:'tomato',
-        tabBarInactiveTintColor:'gray'
-    }),
-   
-    screens:{
-        Home:{
-            screen:Home,
-            options:{headerShown:false}
-        },
-        Login:{
-            screen:Login
+const RouteGuard=({children})=>{
+    const isAuth = false;
+    const navigation = useNavigation();
+    useEffect(()=>{
+        if (!isAuth){
+            navigation.navigate("Auth");
         }
-    }
-});
+    },[]);
+    return <>{children}</>
 
-const BasicNavgiation = createStaticNavigation(RootStack);
+}
 
+export const StackNavigator = () => {
+  console.log("rendering basic stack");
+  return (
+    <Stack.Navigator>
+      <Stack.Screen
+        name="Main"
+        component={BottomTabNavigator}
+        options={{ headerShown: false }}
+      />
 
-export default BasicNavgiation;
+    </Stack.Navigator>
+  );
+};
